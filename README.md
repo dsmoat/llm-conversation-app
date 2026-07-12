@@ -46,20 +46,6 @@ https://YOUR-GITHUB-USERNAME.github.io
 
 If your project is served from a repository path, the origin is still only the scheme and host, for example `https://YOUR-GITHUB-USERNAME.github.io`.
 
-### If the GitHub Pages Save button is disabled
-
-If you do not see **Your site is live at ...** and the **Save** button under **Branch** is inactive, use this checklist:
-
-1. **Confirm you are on the repository, not your profile settings.** The URL should look like `github.com/YOUR-USERNAME/YOUR-REPOSITORY/settings/pages`.
-2. **Confirm you have permission to manage Pages.** If this repository belongs to another user or organization, ask an owner/admin to enable Pages or give you the required repository permission.
-3. **Confirm the `main` branch exists on GitHub.** Open the repository **Code** tab, use the branch dropdown, and verify that `main` appears. If your default branch is named `master`, choose `master` instead or rename the default branch to `main`.
-4. **Confirm `index.html` is in the selected branch root.** GitHub Pages needs `index.html` at the root when you select `/ (root)`.
-5. **Make a real selection change.** If `main` and `/ (root)` are already selected, GitHub may disable **Save** because those settings are already saved. Temporarily choose **None** or a different folder if available, wait a moment, then choose `main` and `/ (root)` again.
-6. **Check for a build in progress.** Open the repository **Actions** tab and look for a workflow named **pages build and deployment**. If it is running, wait for it to finish.
-7. **Refresh after a few minutes.** GitHub Pages can take a short time to show the live-site banner after the first publish.
-
-If the button is still disabled after these checks, the most likely causes are missing repository permissions, organization policy restrictions, or the Pages settings already being saved without a completed deployment yet.
-
 ## 3. Cloudflare account setup
 
 To create the backend without installing local tools:
