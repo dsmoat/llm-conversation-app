@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Conversation Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-labelledby="app-title">
+      <p class="eyebrow">Browser-based LLM discussion tool</p>
+      <h1 id="app-title">AI Conversation Lab</h1>
+      <p class="description">
+        Enter a topic and watch two AI agents discuss it: Agent A explores the strongest business case,
+        while Agent B challenges assumptions and improves the plan.
+      </p>
+    </section>
+
+    <section class="panel controls" aria-labelledby="controls-title">
+      <h2 id="controls-title">Start a conversation</h2>
+      <form id="conversation-form" novalidate>
+        <div class="field-group">
+          <div class="label-row">
+            <label for="topic">Discussion topic</label>
+            <span id="char-counter" class="char-counter">0/500</span>
+          </div>
+          <textarea
+            id="topic"
+            name="topic"
+            maxlength="500"
+            rows="5"
+            placeholder="Example: Should companies adopt a four-day workweek?"
+            aria-describedby="topic-help char-counter"
+            required
+          ></textarea>
+          <p id="topic-help" class="help-text">Keep the topic focused. Maximum 500 characters.</p>
+        </div>
+
+        <div class="field-group compact-field">
+          <label for="rounds">Number of rounds</label>
+          <select id="rounds" name="rounds">
+            <option value="1">1 round</option>
+            <option value="2" selected>2 rounds</option>
+            <option value="3">3 rounds</option>
+          </select>
+        </div>
+
+        <div class="button-row">
+          <button id="start-button" type="submit" class="button primary">Start conversation</button>
+          <button id="clear-button" type="button" class="button secondary">Clear conversation</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="status-card" aria-labelledby="status-title">
+      <h2 id="status-title">Status</h2>
+      <p id="status" class="status-text" role="status" aria-live="polite">Ready</p>
+      <p id="error-message" class="error-message" role="alert" aria-live="assertive"></p>
+    </section>
+
+    <section class="panel transcript-section" aria-labelledby="transcript-title">
+      <div class="transcript-header">
+        <h2 id="transcript-title">Conversation transcript</h2>
+        <p class="help-text">Agent responses appear here after the Worker returns the completed discussion.</p>
+      </div>
+      <div id="transcript" class="transcript" aria-live="polite">
+        <p class="empty-state">No conversation yet. Enter a topic and start the discussion.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
