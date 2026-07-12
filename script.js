@@ -1,6 +1,6 @@
 // Replace this placeholder with your deployed Cloudflare Worker URL, for example:
 // const WORKER_URL = "https://ai-conversation-lab.your-account.workers.dev";
-const WORKER_URL = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+const WORKER_URL = "https://ai-conversation-lab.kanglou-soon.workers.dev";
 
 const MAX_TOPIC_LENGTH = 500;
 const MIN_ROUNDS = 1;
