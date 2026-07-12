@@ -37,27 +37,14 @@
           <p id="topic-help" class="help-text">Keep the topic focused. Maximum 500 characters.</p>
         </div>
 
-        <div class="settings-grid">
-          <div class="field-group compact-field">
-            <label for="rounds">Number of rounds</label>
-            <select id="rounds" name="rounds">
-              <option value="1">1 round</option>
-              <option value="2" selected>2 rounds</option>
-              <option value="3">3 rounds</option>
-            </select>
-          </div>
-
-          <div class="field-group compact-field">
-            <label for="agent-a-model">Agent A model</label>
-            <select id="agent-a-model" name="agent-a-model" aria-describedby="model-help"></select>
-          </div>
-
-          <div class="field-group compact-field">
-            <label for="agent-b-model">Agent B model</label>
-            <select id="agent-b-model" name="agent-b-model" aria-describedby="model-help"></select>
-          </div>
+        <div class="field-group compact-field">
+          <label for="rounds">Number of rounds</label>
+          <select id="rounds" name="rounds">
+            <option value="1">1 round</option>
+            <option value="2" selected>2 rounds</option>
+            <option value="3">3 rounds</option>
+          </select>
         </div>
-        <p id="model-help" class="help-text model-help">Models are loaded from the Worker allowlist and can be selected separately for each agent.</p>
 
         <div class="button-row">
           <button id="start-button" type="submit" class="button primary">Start conversation</button>
@@ -75,7 +62,7 @@
     <section class="panel transcript-section" aria-labelledby="transcript-title">
       <div class="transcript-header">
         <h2 id="transcript-title">Conversation transcript</h2>
-        <p class="help-text">Agent responses appear here as each turn finishes.</p>
+        <p class="help-text">Agent responses appear here after the Worker returns the completed discussion.</p>
       </div>
       <div id="transcript" class="transcript" aria-live="polite">
         <p class="empty-state">No conversation yet. Enter a topic and start the discussion.</p>
