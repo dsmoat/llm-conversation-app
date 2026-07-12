@@ -14,8 +14,8 @@ const MAX_TOKENS_PER_RESPONSE = 200;
 const MAX_HISTORY_CHARS = 6000;
 const AI_TIMEOUT_MS = 45000;
 
-const AGENT_A_PROMPT = "You are Agent A, an optimistic business strategist. Propose practical ideas, explain potential benefits, and defend the strongest reasonable version of the topic. Respond directly to the previous discussion. Be concise, specific, and constructive. Always provide a non-empty response.";
-const AGENT_B_PROMPT = "You are Agent B, a skeptical risk analyst. Critically examine the proposal, identify hidden assumptions and risks, and suggest practical improvements. Respond directly to Agent A. Be concise, specific, and constructive. Always provide a non-empty response.";
+const AGENT_A_PROMPT = "You are Agent A, an optimistic business strategist. Propose practical ideas, explain potential benefits, and defend the strongest reasonable version of the topic. Respond directly to the previous discussion. Be concise, specific, and constructive.";
+const AGENT_B_PROMPT = "You are Agent B, a skeptical risk analyst. Critically examine the proposal, identify hidden assumptions and risks, and suggest practical improvements. Respond directly to Agent A. Be concise, specific, and constructive.";
 
 export default {
   async fetch(request, env) {
@@ -69,11 +69,7 @@ async function handleDebate(request, env) {
   }
 
   if (!env.AI || typeof env.AI.run !== "function") {
-    return jsonResponse(request, { error: "The AI service is not available. Confirm the Workers AI binding is named AI." }, 502);
-  }
-
-  if (hasPlaceholderModel()) {
-    return jsonResponse(request, { error: "The AI service is not configured. Replace both Workers AI model placeholders." }, 500);
+    return jsonResponse(request, { error: "The AI service is not available." }, 502);
   }
 
   try {
@@ -82,11 +78,6 @@ async function handleDebate(request, env) {
   } catch (_error) {
     return jsonResponse(request, { error: "The AI service could not complete the conversation." }, 502);
   }
-}
-
-function hasPlaceholderModel() {
-  return AGENT_A_MODEL === "REPLACE_WITH_WORKERS_AI_MODEL_ID"
-    || AGENT_B_MODEL === "REPLACE_WITH_WORKERS_AI_MODEL_ID";
 }
 
 function validateDebateInput(body) {
@@ -134,30 +125,6 @@ async function runConversation(env, topic, rounds) {
 
 async function callAgent(env, model, systemPrompt, topic, transcript, agentName, round) {
   const prompt = buildUserPrompt(topic, transcript, agentName, round);
-
-  try {
-    return await runAgentPrompt(env, model, systemPrompt, prompt);
-  } catch (error) {
-    if (!(error instanceof EmptyAiResponseError)) {
-      throw error;
-    }
-  }
-
-  // Some models occasionally return an empty text field. Ask once more before falling back.
-  const retryPrompt = `${prompt}\n\nYour previous response was empty. Reply with 2-4 concise sentences for ${agentName}.`;
-
-  try {
-    return await runAgentPrompt(env, model, systemPrompt, retryPrompt);
-  } catch (error) {
-    if (error instanceof EmptyAiResponseError) {
-      return fallbackAgentMessage(agentName);
-    }
-
-    throw error;
-  }
-}
-
-async function runAgentPrompt(env, model, systemPrompt, prompt) {
   const aiResponse = await withTimeout(
     env.AI.run(model, {
       messages: [
@@ -170,10 +137,6 @@ async function runAgentPrompt(env, model, systemPrompt, prompt) {
   );
 
   return extractAiText(aiResponse);
-}
-
-function fallbackAgentMessage(agentName) {
-  return `${agentName} could not generate a complete response for this turn. Please try again, or use fewer rounds if the problem continues.`;
 }
 
 function buildUserPrompt(topic, transcript, agentName, round) {
@@ -202,13 +165,6 @@ function formatTranscriptForPrompt(transcript) {
   return formatted.slice(-MAX_HISTORY_CHARS);
 }
 
-class EmptyAiResponseError extends Error {
-  constructor() {
-    super("AI response did not contain usable text.");
-    this.name = "EmptyAiResponseError";
-  }
-}
-
 function extractAiText(response) {
   const candidates = [
     response && response.response,
@@ -221,29 +177,12 @@ function extractAiText(response) {
   ];
 
   for (const candidate of candidates) {
-    const text = normalizeAiText(candidate);
-    if (text) {
-      return text;
+    if (typeof candidate === "string" && candidate.trim()) {
+      return candidate.trim();
     }
   }
 
-  throw new EmptyAiResponseError();
-}
-
-function normalizeAiText(candidate) {
-  if (typeof candidate === "string") {
-    return candidate.trim();
-  }
-
-  if (Array.isArray(candidate)) {
-    return candidate
-      .map((item) => normalizeAiText(item && item.text ? item.text : item))
-      .filter(Boolean)
-      .join("\n")
-      .trim();
-  }
-
-  return "";
+  throw new Error("AI response did not contain usable text.");
 }
 
 function withTimeout(promise, timeoutMs) {

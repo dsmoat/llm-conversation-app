@@ -46,21 +46,6 @@ https://YOUR-GITHUB-USERNAME.github.io
 
 If your project is served from a repository path, the origin is still only the scheme and host, for example `https://YOUR-GITHUB-USERNAME.github.io`.
 
-### If the GitHub Pages Save button is disabled
-
-If you do not see **Your site is live at ...** and the **Save** button under **Branch** is inactive, use this checklist:
-
-1. **Confirm you are on the repository, not your profile settings.** The URL should look like `github.com/YOUR-USERNAME/YOUR-REPOSITORY/settings/pages`.
-2. **Confirm you have permission to manage Pages.** If this repository belongs to another user or organization, ask an owner/admin to enable Pages or give you the required repository permission.
-3. **Confirm the `main` branch exists on GitHub.** Open the repository **Code** tab, use the branch dropdown, and verify that `main` appears. If your default branch is named `master`, choose `master` instead or rename the default branch to `main`.
-4. **Confirm `index.html` is in the selected branch root.** GitHub Pages needs `index.html` at the root when you select `/ (root)`.
-5. **If GitHub says the site is currently being built from `main`, leave `main` selected.** A disabled **Save** button with `main` and `/ (root)` selected usually means those settings are already saved. Do not switch to a temporary `codex/...` branch for the production site unless you only want to preview that branch.
-6. **Make a real selection change only if the settings are wrong.** If you truly need to re-save the Pages source, temporarily choose **None** or a different folder if available, wait a moment, then choose `main` and `/ (root)` again.
-7. **Check for a build in progress or failure.** Open the repository **Actions** tab and look for a workflow named **pages build and deployment**. If it is running, wait for it to finish. If it failed, open the failed run to read the error.
-8. **Refresh after a few minutes.** GitHub Pages can take a short time to show the live-site banner after the first publish.
-
-If the button is still disabled while GitHub says the site is being built from `main`, the Pages source is already configured. The next step is to make sure the app files have been merged into `main`, then check the **Actions** tab for the Pages deployment result.
-
 ## 3. Cloudflare account setup
 
 To create the backend without installing local tools:
@@ -68,13 +53,12 @@ To create the backend without installing local tools:
 1. Create or sign in to a free Cloudflare account at [https://dash.cloudflare.com](https://dash.cloudflare.com).
 2. In the Cloudflare dashboard, open **Workers & Pages**.
 3. Click **Create application** or **Create Worker**.
-4. If Cloudflare offers **Connect to Git**, skip it for this beginner setup. The frontend is already hosted by GitHub Pages, and the Worker backend should be created with the browser editor.
-5. Choose a Worker starter, such as a basic Hello World Worker, if Cloudflare asks for a template.
-6. Open the browser-based Worker code editor.
-7. Delete the default Worker code.
-8. Copy the full contents of `backend/worker.js` from this repository.
-9. Paste it into the Cloudflare Worker editor.
-10. Do not paste `index.html`, `style.css`, or `script.js` into the Worker. Those files stay on GitHub Pages.
+4. Choose a Worker starter if Cloudflare asks for a template.
+5. Open the browser-based Worker code editor.
+6. Delete the default Worker code.
+7. Copy the full contents of `backend/worker.js` from this repository.
+8. Paste it into the Cloudflare Worker editor.
+9. Do not paste `index.html`, `style.css`, or `script.js` into the Worker. Those files stay on GitHub Pages.
 
 ## 4. Workers AI binding
 
@@ -177,18 +161,6 @@ Use these checks after deployment:
 - Test from a phone or a narrow browser window and confirm the transcript is readable.
 - Open the browser developer console and confirm there is no OpenAI, Anthropic, Groq, OpenRouter, or other external API key exposed.
 - Temporarily test from an unapproved browser origin and confirm the Worker does not include an approving `Access-Control-Allow-Origin` response for that origin.
-
-## Troubleshooting: frontend shows "An error occurred"
-
-If the page shows **An error occurred** when you start a conversation, check these items in order:
-
-1. Open the Worker health URL in a browser: `https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/health`. If this does not return `{"status":"ok"}`, the Worker URL or deployment is wrong.
-2. Confirm `WORKER_URL` in `script.js` is your Worker URL with no path at the end. Use `https://example.workers.dev`, not `https://example.workers.dev/debate`.
-3. Confirm `ALLOWED_ORIGIN` in `backend/worker.js` is your GitHub Pages origin only, such as `https://YOUR-GITHUB-USERNAME.github.io`, with no repository path.
-4. Confirm the Workers AI binding is named exactly `AI`.
-5. Confirm `AGENT_A_MODEL` and `AGENT_B_MODEL` no longer say `REPLACE_WITH_WORKERS_AI_MODEL_ID`.
-6. Open the browser developer tools **Network** tab, submit a one-round conversation, click the `/debate` request, and read the response message. The app returns safe setup-oriented errors instead of stack traces.
-7. If a model returns an empty text response, the Worker retries that agent once with a stricter prompt. If the retry is also empty, the transcript includes a short fallback message for that agent instead of failing the whole conversation.
 
 ## 9. Security explanation
 

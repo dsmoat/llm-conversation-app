@@ -1,6 +1,6 @@
 // Replace this placeholder with your deployed Cloudflare Worker URL, for example:
 // const WORKER_URL = "https://ai-conversation-lab.your-account.workers.dev";
-const WORKER_URL = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+const WORKER_URL = "https://ai-conversation-lab.kanglou-soon.workers.dev";
 
 const MAX_TOPIC_LENGTH = 500;
 const MIN_ROUNDS = 1;
@@ -124,7 +124,7 @@ async function requestConversation(topic, rounds) {
     if (!response.ok) {
       const safeMessage = data && typeof data.error === "string"
         ? data.error
-        : "The conversation service returned an error. Check that /health works, the Worker URL is correct, the AI binding is named AI, and the model placeholders are replaced.";
+        : "The conversation service could not complete the request.";
       throw new Error(safeMessage);
     }
 
